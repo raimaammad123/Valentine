@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be My Valentine 💘</title>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            font-family: 'Merriweather', serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #ffe6f0;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 {
+            font-size: 3rem;
+            color: #ff2f6d;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .button-group {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        button {
+            padding: 15px 25px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+            white-space: nowrap;
+            min-width: 100px;
+            height: 50px;
+            font-weight: bold;
+        }
+
+        #yes {
+            background: #ff5fa2;
+            color: white;
+            z-index: 100;
+        }
+
+        #no {
+            background: #444;
+            color: white;
+            z-index: 99;
+            position: relative;
+        }
+
+        @keyframes shake {
+            0% { transform: scale(1); }
+            25% { transform: scale(0.9) rotate(-3deg); }
+            50% { transform: scale(1.1) rotate(3deg); }
+            70% { transform: scale(1) rotate(-3deg); }
+            100% { transform: scale(1) rotate(0); }
+        }
+
+        .apply-shake {
+            animation: shake 0.3s ease-in-out;
+        }
+
+        .love-screen {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            width: 100vw;
+            background: pink;
+            text-align: center;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 200;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .love-image {
+            width: 240px;
+            border-radius: 35%;
+            border: 4px solid white;
+            box-shadow: 0 0 30px rgba(255,0,100,0.7);
+            animation: popIn 1s ease forwards, glow 2s infinite alternate;
+            opacity: 0;
+        }
+
+        .love-message {
+            color: black;
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin-top: 15px;
+            line-height: 1.6;
+            font-weight: 400;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+
+        .heart {
+            position: fixed;
+            bottom: -10px;
+            color: #ff2f6d;
+            font-size: 20px;
+            pointer-events: none;
+            animation: float 5s linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.4); opacity: 0; }
+            70% { transform: scale(1.1); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes glow {
+            from { box-shadow: 0 0 20px rgba(255,0,100,0.6); }
+            to { box-shadow: 0 0 40px rgba(255,0,100,0.9); }
+        }
+
+        .love-screen h1 {
+            font-size: 3.5rem;
+            color: #ff0055;
+            margin-top: 20px;
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<audio id="noSound" src="https://actions.google.com/sounds/v1/foley/button_click.ogg"></audio>
+<audio id="yesSound" src="https://actions.google.com/sounds/v1/foley/success_celebration.ogg"></audio>
+
+<div class="container" id="main">
+    <h1>Will you be my Valentine? 💖</h1>
+    <div class="button-group">
+        <button id="yes">YES 💘</button>
+        <button id="no">NO 🙄</button>
+    </div>
+</div>
+
+<div class="love-screen" id="love">
+    <img src="your-image.jpeg" class="love-image" alt="Our Love">
+    <h1>I LOVE YOU ❤️</h1>
+    <p class="love-message">
+        Since you entered my life, there hasn’t been a single dull moment. 
+        Especially when you call me "Janaam: my heart skips a beat(Jo ab aap bilkul naheen bolteyy!😒), 
+        the way you take care of me is everything. Honestly, handling my mood swings and tantrums 
+        is nothing short of amazing, I want you by my side forever.❤️ <br><br>
+        Every breath I take, I want to share with you. To me, every single day is Valentine’s Day when I'm with you. 
+        Stay with me and keep loving me more and more, because I truly cannot imagine a life without your love in it.❤️ <br><br>
+        <b>LOVE YOUUUU BHT SARAA!💖</b>
+    </p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<script>
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+    const main = document.getElementById("main");
+    const love = document.getElementById("love");
+    const noSound = document.getElementById("noSound");
+    const yesSound = document.getElementById("yesSound");
+
+    const noResponses = [
+        "Think again 😏", 
+        "You're hurting me 😢", 
+        "Are you serious!!??",
+        "No way am I listening", 
+        "No, Not happening", 
+        "Not in this life",
+        "Press yes 🙃", 
+        "Last chance...", 
+        "I’m emotionally damaged 😭",
+        "This is a hate crime 😱", 
+        "My heart just cracked 💔", 
+        "Okay wow. Rude.",
+        "Yes - HAHA, Now you press no"
+    ];
+
+    let clickCount = 0;
+
+    // FLOATING HEARTS
+    function createHeart() {
+        const heart = document.createElement('div');
+        heart.classList.add('heart');
+        heart.innerHTML = '❤️';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+        heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 5000);
+    }
+    setInterval(createHeart, 400);
+
+    function jumpButton() {
+        noBtn.style.position = "fixed";
+        const padding = 60; 
+        const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+        const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+
+        const newX = Math.random() * (maxX - padding) + padding;
+        const newY = Math.random() * (maxY - padding) + padding;
+
+        noBtn.style.left = `${newX}px`;
+        noBtn.style.top = `${newY}px`;
+        
+        noBtn.classList.remove('apply-shake');
+        void noBtn.offsetWidth; 
+        noBtn.classList.add('apply-shake');
+    }
+
+    noBtn.addEventListener("click", () => {
+        // Reset and play sound immediately
+        noSound.currentTime = 0;
+        noSound.play().catch(e => console.log("Audio play blocked"));
+        
+        noBtn.textContent = noResponses[clickCount % noResponses.length];
+        clickCount++;
+        jumpButton();
+    });
+
+    yesBtn.addEventListener("click", triggerYes);
+
+    function triggerYes() {
+        // Play success sound
+        yesSound.play().catch(e => console.log("Audio play blocked"));
+
+        main.style.display = "none";
+        love.style.display = "flex";
+
+        // Confetti with high z-index to show above the pink screen
+        confetti({
+            particleCount: 250,
+            spread: 150,
+            origin: { y: 0.6 },
+            zIndex: 1000 
+        });
+
+        // Extra side-bursts for effect
+        setTimeout(() => {
+            confetti({
+                particleCount: 100,
+                angle: 60,
+                spread: 55,
+                origin: { x: 0 },
+                zIndex: 1000
+            });
+            confetti({
+                particleCount: 100,
+                angle: 120,
+                spread: 55,
+                origin: { x: 1 },
+                zIndex: 1000
+            });
+        }, 200);
+
+        setTimeout(() => {
+            alert(`You finally said YES! (After ${clickCount} attempts at saying No... I tracked them all!) 😏`);
+        }, 800);
+    }
+</script>
+</body>
+</html>
